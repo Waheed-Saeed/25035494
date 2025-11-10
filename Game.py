@@ -6,7 +6,7 @@ class GuessingGameGUI:
     def __init__(self, master):
         self.master = master
         self.master.title("Guessing Game")
-        self.master.geometry("350x200")
+        self.master.geometry("400x250")
 
         self.info_label = tk.Label(self.master, text="", font=("Helvetica", 12))
         self.info_label.pack(pady=10)
@@ -22,16 +22,25 @@ class GuessingGameGUI:
 
         self.hint_label = tk.Label(self.master, text="")
         self.hint_label.pack(pady=5)
-        
+
+        self.restart_button = tk.Button(self.master, text="Restart Game", command=self.start_new_game)
+        self.restart_button.pack(pady=10)
         # Start the Game
         self.start_new_game()
 
     def start_new_game(self):
         self.number = random.randint(1, 100)
         self.guesses_left = 7
- 
+
+        # Reset the labels to their starting state
         self.info_label.config(text="I have thought of a number between 1 and 100")
         self.guesses_label.config(text=f"You have {self.guesses_left} guesses left.")
+        self.hint_label.config(text="Good luck!")
+        
+        # Re-enable the submit button and clear the input box
+        self.submit_button.config(state=tk.NORMAL)
+        self.guess_input.delete(0, tk.END)
+
 
     def check_guess(self):
         try:
