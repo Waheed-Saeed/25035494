@@ -1,40 +1,31 @@
-import random
-print("Guessing Game \n")
 
-def random_num_guessing_game():
-    # Generate a random number between 1 and 100
-    number = random.randint(1, 100)
-    max_guesses = 7
-    guesses_left = max_guesses
-    print("I have thought of a number between 1 and 100")
+import tkinter as tk
 
-    # Start an infinite loop to keep asking user to guess until he is right
-    while guesses_left > 0: 
-            print(f"\nYou have {guesses_left} guesses left.")       
-            try:
-                # Ask the player to enter his guess
-                guess = int(input("Guess, what it is? "))
-                if guess<1 or guess>100:
-                    # Inform the player to enter a number between 1 and 100
-                    print("Please enter a number between 1 and 100. Lets try again?")
-                    break
-                else:  
-                    guesses_left -= 1  
-                    if guess < number:
-                        # Give a hint to the player
-                        print("It is low! Think of something higher.")
-                    elif guess > number:
-                        # Give a hint to the player
-                        print("It is high! Think of something lower.")
-                    else:
-                        # Congratulate the player
-                        print("You guessed right! The number was", number)
-                        print("Game Over! You Win")
-                        break
-                    if guesses_left==0:
-                        print("Game Over! You Lost")
-            except ValueError:
-                # Handle the case if user enter something other than a number
-                print("Wrong input. Please enter a number.")
+# GUI Code
+window = tk.Tk()
+window.title("Guessing Game")
+window.geometry("350x200") #
 
-random_num_guessing_game()
+# A label to show information
+info_label = tk.Label(window, text="I have thought of a number between 1 and 100", font=("Helvetica", 12))
+info_label.pack(pady=10)
+
+# A label to show how many guesses are left
+guesses_label = tk.Label(window, text="You have 7 guesses left.")
+guesses_label.pack(pady=5)
+
+# An input box for the user to enter their guess
+guess_input = tk.Entry(window, width=10)
+guess_input.pack(pady=5)
+
+# A button to submit the guess
+submit_button = tk.Button(window, text="Submit Guess")
+submit_button.pack(pady=10)
+
+# A label to show hint
+hint_label = tk.Label(window, text="")
+hint_label.pack(pady=5)
+
+
+# This starts the gui
+window.mainloop()
