@@ -1,30 +1,33 @@
 import random
 print("Guessing Game \n")
 
-# Generate a random number between 1 and 100
-number = random.randint(1, 100)
-print("I have thought of a number between 1 and 100")
+def random_num_guessing_game():
+    # Generate a random number between 1 and 100
+    number = random.randint(1, 100)
+    print("I have thought of a number between 1 and 100")
 
-# Start an infinite loop to keep asking user to guess until he is right
-while True: 
-        #       
-        try:
-            # Ask the player to enter his guess
-            guess = int(input("Guess, what it is? "))
-            if guess<1 or guess>100:
-                # Inform the player to enter a number between 1 and 100
-                print("Please enter a number between 1 and 100. Lets try again?")
-            else:    
-                if guess < number:
-                    # Give a hint to the player
-                    print("It is low! Think of something higher.")
-                elif guess > number:
-                    # Give a hint to the player
-                    print("It is high! Think of something lower.")
-                else:
-                    # Congratulate the player
-                    print("You guessed right! The number was", number)
-                    break
-        except ValueError:
-            # Handle the case if user enter something other than a number
-            print("Wrong input. Please enter a number.")
+    # Start an infinite loop to keep asking user to guess until he is right
+    while True: 
+            #       
+            try:
+                # Ask the player to enter his guess
+                guess = int(input("Guess, what it is? "))
+                if guess<1 or guess>100:
+                    # Inform the player to enter a number between 1 and 100
+                    print("Please enter a number between 1 and 100. Lets try again?")
+                else:    
+                    if guess < number:
+                        # Give a hint to the player
+                        print("It is low! Think of something higher.")
+                    elif guess > number:
+                        # Give a hint to the player
+                        print("It is high! Think of something lower.")
+                    else:
+                        # Congratulate the player
+                        print("You guessed right! The number was", number)
+                        break
+            except ValueError:
+                # Handle the case if user enter something other than a number
+                print("Wrong input. Please enter a number.")
+
+random_num_guessing_game()
