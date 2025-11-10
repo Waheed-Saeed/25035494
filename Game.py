@@ -1,31 +1,69 @@
-
+import random
 import tkinter as tk
 
-# GUI Code
-window = tk.Tk()
-window.title("Guessing Game")
-window.geometry("350x200") #
+class GuessingGameGUI:
 
-# A label to show information
-info_label = tk.Label(window, text="I have thought of a number between 1 and 100", font=("Helvetica", 12))
-info_label.pack(pady=10)
+    def __init__(self, master):
+        self.master = master
+        self.master.title("Guessing Game")
+        self.master.geometry("350x200")
 
-# A label to show how many guesses are left
-guesses_label = tk.Label(window, text="You have 7 guesses left.")
-guesses_label.pack(pady=5)
+        self.info_label = tk.Label(self.master, text="", font=("Helvetica", 12))
+        self.info_label.pack(pady=10)
 
-# An input box for the user to enter their guess
-guess_input = tk.Entry(window, width=10)
-guess_input.pack(pady=5)
+        self.guesses_label = tk.Label(self.master, text="")
+        self.guesses_label.pack(pady=5)
 
-# A button to submit the guess
-submit_button = tk.Button(window, text="Submit Guess")
-submit_button.pack(pady=10)
+        self.guess_input = tk.Entry(self.master, width=10, justify='center')
+        self.guess_input.pack(pady=5)
 
-# A label to show hint
-hint_label = tk.Label(window, text="")
-hint_label.pack(pady=5)
+        self.submit_button = tk.Button(self.master, text="Submit Guess", command=self.check_guess)
+        self.submit_button.pack(pady=10)
 
+        self.hint_label = tk.Label(self.master, text="")
+        self.hint_label.pack(pady=5)
+        
+        # Start the Game
+        self.start_new_game()
 
-# This starts the gui
-window.mainloop()
+    def start_new_game(self):
+        self.number = random.randint(1, 100)
+        self.guesses_left = 7
+ 
+        self.info_label.config(text="I have thought of a number between 1 and 100")
+        self.guesses_label.config(text=f"You have {self.guesses_left} guesses left.")
+
+    def check_guess(self):
+        try:
+            guess = int(self.guess_input.get())
+            if guess < 1 or guess > 100:
+                self.hint_label.config(text="Please enter a number between 1 and 100.")
+                return 
+
+            self.guesses_left -= 1
+            if guess < self.number:
+                self.hint_label.config(text="It is low. Think of something higher.")
+            elif guess > self.number:
+                self.hint_label.config(text="It is high. Think of something lower.")
+            else:
+                self.info_label.config(text=f"You guessed right! The number was {self.number}")
+                self.hint_label.config(text="Game Over! You Win.")
+                self.submit_button.config(state=tk.DISABLED)
+                return 
+
+            self.guesses_label.config(text=f"You have {self.guesses_left} guesses left.")
+            
+            if self.guesses_left == 0:
+                self.info_label.config(text=f"The number was {self.number}")
+                self.hint_label.config(text="Game Over! You Lost.")
+                self.submit_button.config(state=tk.DISABLED)
+
+        except ValueError:
+            self.hint_label.config(text="Wrong input. Please enter a valid number.")
+        finally:
+            self.guess_input.delete(0, tk.END)
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = GuessingGameGUI(root)
+    root.mainloop()
